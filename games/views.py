@@ -4,3 +4,6 @@ from django.views.generic import TemplateView
 
 class SnakeGameView(TemplateView):
     template_name = "games/snake.html"
+
+class MinesweeperGameView(TemplateView):
+    template_name = "games/minesweeper.html"
