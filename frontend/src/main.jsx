@@ -1,10 +1,24 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+// frontend/src/main.jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+import Minesweeper from './Minesweeper.jsx';
+import './index.css';
 
-createRoot(document.getElementById('snake-root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const snakeRoot = document.getElementById('snake-root');
+if (snakeRoot) {
+  ReactDOM.createRoot(snakeRoot).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+}
+
+const minesweeperRoot = document.getElementById('minesweeper-root');
+if (minesweeperRoot) {
+  ReactDOM.createRoot(minesweeperRoot).render(
+    <React.StrictMode>
+      <Minesweeper />
+    </React.StrictMode>
+  );
+}

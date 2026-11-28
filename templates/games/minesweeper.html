@@ -1,0 +1,24 @@
+<!-- templates/games/minesweeper.html -->
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Minesweeper | CoolMath Clone{% endblock title %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/games.css' %}">
+<link rel="stylesheet" href="{% static 'snake/snake-style.css' %}">
+
+<div class="game-page-container">
+    <div class="game-header">
+        <h1>Minesweeper</h1>
+        <span class="player-badge">Playing as: {{ user.username|default:"Guest" }}</span>
+    </div>
+
+    {% csrf_token %}
+
+    <!-- React mounts Minesweeper inside this div -->
+    <div id="minesweeper-root" data-username="{{ user.username }}"></div>
+</div>
+
+<script type="module" src="{% static 'snake/snake-bundle.js' %}"></script>
+{% endblock content %}
