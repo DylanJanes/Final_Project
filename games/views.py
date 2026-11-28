@@ -7,3 +7,5 @@ class SnakeGameView(TemplateView):
 
 class MinesweeperGameView(TemplateView):
     template_name = "games/minesweeper.html"
+def play_godot_game(request):
+    return render(request, "games/sakoban.html")
