@@ -6,6 +6,7 @@ from django.urls import reverse
 games = {
     "snake": {"name": "Snake", "higher_is_better": True},
     "sakoban": {"name": "Sakoban", "higher_is_better": False},
+    "minesweeper": {"name":"Minesweeper", "higher_is_better": True},
     #add fields when new game is added higher_is_better True is higher score better False lower score is better
 }
 
