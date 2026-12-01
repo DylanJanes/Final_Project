@@ -2,7 +2,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
-import Minesweeper from 'src/Minesweeper.jsx';
+import Minesweeper from '/src/Minesweeper.jsx';
 import './index.css';
 
 const snakeRoot = document.getElementById('snake-root');
