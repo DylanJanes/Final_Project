@@ -1,1 +1,163 @@
 /* static/css/games.css */
+:root {
+  --bg-page: #0b0d17;
+  --bg-cabinet: #141829;
+  --bg-board: #090b12;
+  --border-accent: #00f5d4;
+  --border-subtle: #2b3252;
+  --text-primary: #f8fafc;
+  --text-muted: #cbd5e1;
+  --accent-purple: #9d4edd;
+  --accent-danger: #ff4d6d;
+  --focus-ring: #facc15;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Game Page Top Banner */
+.game-page-banner {
+  width: 100%;
+  max-width: 520px;
+  max-height: 200px;
+  object-fit: contain;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+  border: 2px solid var(--border-subtle);
+  background-color: var(--bg-board);
+  image-rendering: pixelated;
+}
+
+.game-page-container {
+  max-width: 920px;
+  margin: 2.5rem auto;
+  padding: 2rem;
+  background-color: var(--bg-cabinet);
+  border: 2px solid var(--border-accent);
+  border-radius: 12px;
+  box-shadow: 0 0 24px rgba(0, 245, 212, 0.15), inset 0 0 0 4px #0b0d17;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.game-header h1 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 1.35rem;
+  color: var(--border-accent);
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.player-badge {
+  background-color: var(--bg-board);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+/* Shared container for both React game roots */
+#snake-root,
+#minesweeper-root {
+  width: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+/* High-visibility keyboard focus for accessibility */
+a:focus-visible,
+button:focus-visible,
+td:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* User motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* Game + Controls Layout */
+.game-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+/* Controls Sidebar */
+.controls-bar {
+  width: 240px;
+  flex-shrink: 0;
+  margin-top: 0;
+  padding: 1.25rem;
+  background-color: var(--bg-board);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.controls-label {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.75rem;
+  color: var(--border-accent);
+  letter-spacing: 0.5px;
+}
+
+.controls-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.control-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  line-height: 1.4;
+}
+
+/* Stack vertically on smaller screens */
+@media (max-width: 768px) {
+  .game-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .controls-bar {
+    width: 100%;
+    max-width: 450px;
+  }
+}

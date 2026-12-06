@@ -1,5 +1,6 @@
 <!-- templates/home.html -->
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Home{% endblock title %}
 
@@ -24,27 +25,23 @@
     <div class="card p-3 mb-3">
       <h3>Snake</h3>
       <p>New Arrival!</p>
+      <img src="{% static 'images/Snake.webp' %}" alt="Snake game banner" class="game-banner mb-3">
       <a href="{% url 'snake' %}" class="btn btn-secondary">Play!</a>
     </div>
   </div>
   <div class="col-md-4">
     <div class="card p-3 mb-3">
       <h3>Sakoban</h3>
-      <p>Coming soon!</p>
+      <p>New Arrival!</p>
+      <img src="{% static 'images/Sokoban.webp' %}" alt="Sakoban game banner" class="game-banner mb-3">
       <a href="{% url 'sakoban' %}" class="btn btn-secondary">Sakoban</a>
-    </div>
-  </div>
-  <div class="col-md-4">
-    <div class="card p-3 mb-3">
-      <h3>Tic-Tac-Toe</h3>
-      <p>Coming soon!</p>
-      <a href="#" class="btn btn-secondary disabled">Tic-Tac-Toe</a>
     </div>
   </div>
   <div class="col-md-4">
     <div class="card p-3 mb-3">
       <h3>Minesweeper</h3>
       <p>New Arrival!</p>
+      <img src="{% static 'images/Minesweeper.webp' %}" alt="Minesweeper game banner" class="game-banner mb-3">
       <a href="{% url 'minesweeper' %}" class="btn btn-secondary">Play!</a>
     </div>
   </div>

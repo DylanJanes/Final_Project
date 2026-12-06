@@ -5,6 +5,10 @@
 {% block title %}Minesweeper | Cool Arithmetic Games{% endblock title %}
 
 {% block content %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="{% static 'css/games.css' %}">
 <link rel="stylesheet" href="{% static 'snake/snake-style.css' %}">
 
@@ -14,11 +18,26 @@
         <span class="player-badge">Playing as: {{ user.username|default:"Guest" }}</span>
     </div>
 
+    <!-- Game Banner -->
+     <img src="{% static 'images/Minesweeper.webp' %}" alt="Minesweeper game banner" class="game-page-banner">
+
     {% csrf_token %}
 
     <!-- React mounts Minesweeper inside this div -->
     <div id="minesweeper-root" data-username="{{ user.username }}"></div>
+    <aside class="controls-bar" aria-label="Minesweeper controls">
+  <span class="controls-label">CONTROLS:</span>
+  <div class="controls-list">
+    <span class="control-item">
+      <kbd>Left-Click</kbd> Reveal Cell
+    </span>
+    <span class="control-item">
+      <kbd>Right-Click</kbd> Place / Remove Flag
+    </span>
+  </div>
+</aside>
 </div>
+
 
 <script type="module" src="{% static 'snake/snake-bundle.js' %}"></script>
 {% endblock content %}
