@@ -1,0 +1,164 @@
+/* static/css/base.css */
+:root {
+  --bg-page: #0b0d17;
+  --bg-navbar: #141720;
+  --bg-cabinet: #141829;
+  --bg-board: #090b12;
+  --border-accent: #00f5d4;
+  --border-subtle: #2b3252;
+  --text-primary: #f8fafc;
+  --text-muted: #cbd5e1;
+  --accent-danger: #ff4d6d;
+  --focus-ring: #facc15;
+
+  /* Override Bootstrap 5.3 defaults */
+  --bs-body-bg: var(--bg-page);
+  --bs-body-color: var(--text-primary);
+  --bs-border-color: var(--border-subtle);
+  --bs-link-color: var(--border-accent);
+  --bs-link-hover-color: #5efce8;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Arcade style Navbar with Blue Glow */
+.site-navbar {
+  background-color: var(--bg-navbar) !important;
+  border-bottom: 2px solid var(--border-accent);
+  box-shadow: 0 2px 18px rgba(0, 245, 212, 0.25);
+  padding: 0.4rem 1.5rem;
+}
+
+/* Logo */
+.site-logo {
+  height: 150px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
+.brand-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 1.25rem;
+  color: var(--border-accent);
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(0, 245, 212, 0.35);
+}
+
+.site-navbar .nav-link {
+  color: var(--text-primary) !important;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus {
+  color: var(--border-accent) !important;
+}
+
+/* Headings */
+h1, h2, h3 {
+  font-family: "Press Start 2P", monospace;
+  color: var(--border-accent);
+  letter-spacing: 0.5px;
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1rem; }
+
+/* Cards */
+.card {
+  background-color: var(--bg-cabinet);
+  border: 2px solid var(--border-subtle);
+  border-radius: 10px;
+  color: var(--text-primary);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 18px rgba(0, 245, 212, 0.18);
+}
+
+/* Buttons */
+.btn-primary,
+.btn-success {
+  background-color: var(--border-accent);
+  border-color: var(--border-accent);
+  color: var(--bg-page);
+  font-weight: 700;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+  background-color: #5efce8;
+  border-color: #5efce8;
+  color: var(--bg-page);
+}
+
+.btn-outline-light {
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.btn-outline-light:hover {
+  background-color: var(--border-subtle);
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+}
+
+/* Forms & Crispy Forms */
+.form-control,
+.form-select {
+  background-color: var(--bg-board);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--bg-board);
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 0.2rem rgba(0, 245, 212, 0.25);
+}
+
+.form-text,
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.asteriskField {
+  color: var(--accent-danger);
+  margin-left: 2px;
+}
+
+/* Leaderboard Tables */
+.table {
+  --bs-table-bg: var(--bg-cabinet);
+  --bs-table-color: var(--text-primary);
+  --bs-table-border-color: var(--border-subtle);
+}
+
+/* Accessibility: Keyboard Focus & Reduced Motion */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+td:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

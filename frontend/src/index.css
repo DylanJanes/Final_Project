@@ -3,98 +3,128 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  color: #e0e0e0;
-  font-family: monospace;
+  gap: 1.25rem;
+  width: 100%;
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .snake-hud {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   width: 100%;
-  font-size: 1.2rem;
-  font-weight: bold;
+  max-width: 450px;
+  padding: 0.65rem 1rem;
+  background-color: #090b12;
+  border: 1px solid #2b3252;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
   color: #00f5d4;
 }
 
 .game-over-text {
-  color: #ff4d6d;
+  color: #ff6b81;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.85rem;
 }
 
+/* Shared Game Board */
 .snake-table {
   border-collapse: collapse;
-  background-color: #111;
-  border: 2px solid #00f5d4;
+  background-color: #090b12;
+  border: 3px solid #00f5d4;
+  box-shadow: 0 0 18px rgba(0, 245, 212, 0.2);
 }
 
+/* Snake Cells */
 .cell {
   width: 28px;
   height: 28px;
-  border: 1px solid #1e1e2e;
+  border: 1px solid #1a2038;
 }
 
 .snake-head {
   background-color: #00f5d4;
+  border-radius: 3px;
 }
 
 .snake-body {
-  background-color: #38b000;
+  background-color: #4ade80;
+  border-radius: 2px;
 }
 
 .food {
   background-color: #ff4d6d;
   border-radius: 50%;
-}
-
-.game-over-panel {
-  text-align: center;
-}
-
-.restart-btn {
-  padding: 8px 16px;
-  background-color: #7b2cbf;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-family: monospace;
-  font-size: 1rem;
-}
-
-.restart-btn:hover {
-  background-color: #9d4edd;
-}
-
-.score-saved-msg {
-  margin-top: 8px;
-  font-size: 0.9rem;
-  color: #adb5bd;
+  box-shadow: inset 0 0 0 3px #090b12;
 }
 
 /* Minesweeper Cells */
 .ms-cell {
-  width: 38px;
-  height: 38px;
-  border: 1px solid #333;
-  background-color: #2b2d42;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #0b0d17;
+  background-color: #252c4a;
+  color: #f8fafc;
   text-align: center;
   vertical-align: middle;
-  font-weight: bold;
-  font-size: 1.1rem;
+  font-weight: 700;
+  font-size: 1.15rem;
   cursor: pointer;
   user-select: none;
+  transition: background-color 0.12s ease;
 }
 
 .ms-cell:hover {
-  background-color: #3d405b;
+  background-color: #36416b;
 }
 
 .ms-revealed {
-  background-color: #111;
+  background-color: #0f1322;
   color: #00f5d4;
   cursor: default;
 }
 
 .ms-mine {
-  background-color: #ff4d6d;
+  background-color: #b91c1c;
+  color: #ffffff;
+}
+
+/* Game Over & Controls */
+.game-over-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.restart-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: #00f5d4;
+  color: #0b0d17;
+  border: 2px solid #00f5d4;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.restart-btn:hover {
+  background-color: #5efce8;
+  transform: translateY(-1px);
+}
+
+.restart-btn:active {
+  transform: translateY(0);
+}
+
+.score-saved-msg {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
 }
