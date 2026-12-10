@@ -6,19 +6,6 @@
 {% for board in boards %}
 <section>
     <h2>{{ board.game_name }} </h2>
-    <form method="post" action="{% url 'leaderboards' %}">
-        {% csrf_token %}
-        <input type="hidden" name="game_key" value="{{ board.game_key}}">
-
-        <label>
-            Test Score
-            <input type="number" name="score" min="0" step="1" required>
-        </label>
-
-        <button type="submit">Submit Test Score</button>
-    </form>
-    
-
     {% include "leaderboards/highscore_template.html" with high_score=board.high_score only%}
 
     {% include "leaderboards/leaderboard_template.html" with entries=board.entries only%}
