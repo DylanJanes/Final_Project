@@ -1,41 +1,53 @@
+<!-- templates/games/test_game.html -->
 {% extends "base.html" %}
-
 {% load static %}
 
+{% block title %}Test Godot Game | Cool Arithmetic Games!{% endblock title %}
+
 {% block content %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Test Godot Game</title>
-    <style>
-        body {
-            margin: 0;
-            background: #222;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
+<link rel="stylesheet" href="{% static 'css/games.css' %}">
 
-        iframe {
-            width: 960px;
-            height: 540px;
-            border: none;
-        }
-    </style>
-</head>
+<div class="game-page-container">
+    <div class="game-header">
+        <h1>Test Godot Game</h1>
+        <span class="player-badge">Playing as: {{ user.username|default:"Guest" }}</span>
+    </div>
 
-<body>
-    <iframe
-        src="{% static 'test_game/test_game.html' %}"
-        allow="autoplay; fullscreen"
-        allowfullscreen>
-    </iframe>
-    <form id="csrf-form"> <!--For score authentication, Godot reads this value-->
+    <!-- Optional: Add a banner image if you have one for this game -->
+    <img src="{% static 'images/Sakoban.webp' %}" alt="Test Godot Game banner" class="game-page-banner">
+
+    <!-- Hidden form for score authentication so Godot can read the CSRF token -->
+    <form id="csrf-form" style="display: none;">
         {% csrf_token %}
     </form>
-</body>
-</html>
 
-{% endblock %}
+    <!-- Godot game iframe placed inside the standard game-layout container -->
+    <div class="game-layout">
+        <iframe
+            src="{% static 'test_game/test_game.html' %}"
+            width="960"
+            height="540"
+            style="border: none; display: block;"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <aside class="controls-bar" aria-label="Game controls">
+        <span class="controls-label">CONTROLS:</span>
+        <div class="controls-list">
+            <span class="control-item">
+                <!-- Update these to match your Godot game's controls -->
+                <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> Use WASD/Arrow Keys in Order to Move. Boxes are Brown, Water is Blue, The Goal is Yellow. Press R to Restart the Game
+            </span>
+            <span class="control-item">
+                Click inside the game window to focus controls
+            </span>
+        </div>
+    </aside>
+</div>
+{% endblock content %}
